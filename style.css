@@ -1,0 +1,298 @@
+# BookNest2
+My Personal Digital Library
+
+/* الألوان الأساسية */
+
+:root {
+    --primary: #16536A;
+    --cream: #F5F1E8;
+    --brown: #8B654A;
+    --sage: #A8B5A0;
+    --white: #FFFFFF;
+    --text: #2F3D3B;
+}
+
+/* الإعدادات العامة */
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+/* Header */
+
+.header {
+    background: var(--primary);
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.header nav {
+    display: flex;
+    gap: 25px;
+}
+
+.header nav a:hover {
+    color: var(--sage);
+}
+
+/* Hero */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        #34778A
+    );
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.main-button {
+    display: inline-block;
+    background: var(--sage);
+    color: var(--primary);
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Statistics */
+
+.statistics {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 40px 8%;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    width: 220px;
+    text-align: center;
+    border-radius: 12px;
+    border-bottom: 4px solid var(--sage);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.stat-card h3 {
+    color: var(--brown);
+}
+
+.stat-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* Library */
+
+.library-section,
+.add-book-section {
+    padding: 50px 8%;
+}
+
+.library-section h2,
+.add-book-section h2 {
+    color: var(--primary);
+    text-align: center;
+    font-size: 28px;
+}
+
+.search-area,
+.filter-area {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px auto;
+    flex-wrap: wrap;
+}
+
+input,
+select {
+    padding: 12px;
+    border: 1px solid #D4D8D0;
+    border-radius: 8px;
+    background: white;
+    font-size: 15px;
+    max-width: 100%;
+}
+
+#search-input {
+    width: 450px;
+}
+
+/* Book Cards */
+
+.books-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.book-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    transition: transform 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+.book-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: var(--sage);
+}
+
+.book-info {
+    padding: 18px;
+}
+
+.book-info h3 {
+    color: var(--primary);
+}
+
+.book-info p {
+    color: var(--brown);
+}
+
+.book-info select {
+    width: 100%;
+    margin: 10px 0;
+}
+
+.delete-button {
+    background: var(--brown);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 7px;
+    width: 100%;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background: #6D4B35;
+}
+
+/* Add Book Form */
+
+#book-form {
+    background: white;
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+#book-form button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#book-form button:hover {
+    background: #0F4053;
+}
+
+/* Footer */
+
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .header {
+        flex-direction: column;
+    }
+
+    .header nav {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .statistics {
+        gap: 15px;
+    }
+
+    .stat-card {
+        width: 100%;
+    }
+
+    #search-input {
+        width: 100%;
+    }
+
+    .library-section,
+    .add-book-section {
+        padding: 35px 5%;
+    }
+}
